@@ -1,0 +1,3 @@
+[submodule "mods/skeleton-mod/lib/core"]
+	path = mods/skeleton-mod/lib/core
+	url = https://github.com/wcjohnson/factorio-mod-core.git
