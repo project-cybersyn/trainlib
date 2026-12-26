@@ -3,7 +3,6 @@
   "version": "0.0.0",
   "private": true,
   "scripts": {
-    "build": "echo Building mod-skeleton...",
-    "start": "echo Starting mod-skeleton..."
+    "docs:api": "emmylua_doc_cli .\\mods\\skeleton-mod\\ -o .\\site\\static\\api --exclude \"lib/**\""
   }
 }
