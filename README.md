@@ -1,9 +1,5 @@
-# Mod Skeleton
+# trainlib
 
-This is a comprehensive, "batteries included" starter kit for Factorio mods.
+This is the top level repo for trainlib, a Factorio library mod providing various utilities for dealing with trains and train stops.
 
-## Features
-
-- Multi-mod monorepo structure.
-- Full VSCode+FMTK integration including mod publish flow.
-- Builtin doc site powered by Docusaurus. Includes API doc generation powered by `emmylua_doc_cli`.
+The actual mod is located under `mods/trainlib`.
