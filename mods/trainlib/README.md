@@ -1,3 +1,5 @@
 # trainlib
 
-**This is a placeholder for the mod portal documentation.**
+## Quick Links
+
+- [Docs](https://project-cybersyn.github.io/trainlib)
