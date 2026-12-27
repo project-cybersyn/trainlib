@@ -55,7 +55,7 @@ const config: Config = {
     // Replace with your project's social card
     image: 'img/logo.png',
     navbar: {
-      title: 'Skeleton Mod',
+      title: 'Train Library',
       logo: {
         alt: 'Logo',
         src: 'img/logo.png',
