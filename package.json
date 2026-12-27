@@ -3,6 +3,6 @@
   "version": "0.0.0",
   "private": true,
   "scripts": {
-    "docs:api": "emmylua_doc_cli .\\mods\\skeleton-mod\\ -o .\\site\\static\\api --exclude \"lib/**\""
+    "docs:api": "emmylua_doc_cli .\\mods\\trainlib\\client.lua -o .\\site\\static\\api --exclude \"lib/**\""
   }
 }

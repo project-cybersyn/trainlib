@@ -5,7 +5,7 @@
 data:extend({
 	{
 		type = "string-setting",
-		name = "skeleton-mod-setting-log-level",
+		name = "trainlib-setting-log-level",
 		order = "a",
 		setting_type = "runtime-global",
 		default_value = "NONE",

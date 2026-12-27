@@ -1,11 +1,11 @@
 {
-  "name": "skeleton-mod",
+  "name": "trainlib",
   "version": "0.1.0",
-  "title": "Skeleton Mod",
+  "title": "Train Library",
   "author": "The LORD thy GOD",
   "contact": "https://github.com/project-cybersyn/trainlib",
   "homepage": "https://github.com/project-cybersyn/trainlib",
-  "description": "A skeleton mod template.",
+  "description": "A library for managing trains.",
   "factorio_version": "2.1",
   "dependencies": ["base >= 2.1.7"],
   "package": {
