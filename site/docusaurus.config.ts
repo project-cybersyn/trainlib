@@ -5,20 +5,20 @@ import type * as Preset from '@docusaurus/preset-classic';
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
 const config: Config = {
-  title: 'Skeleton Mod',
-  tagline: 'Someone should have changed this.',
+  title: 'trainlib',
+  tagline: 'Train Library',
   favicon: 'img/favicon.ico',
 
   // Set the production url of your site here
   url: 'https://project-cybersyn.github.io',
   // Set the /<baseUrl>/ pathname under which your site is served
   // For GitHub pages deployment, it is often '/<projectName>/'
-  baseUrl: '/cybersyn2/',
+  baseUrl: '/trainlib/',
 
   // GitHub pages deployment config.
   // If you aren't using GitHub pages, you don't need these.
   organizationName: 'project-cybersyn', // Usually your GitHub org/user name.
-  projectName: 'cybersyn2', // Usually your repo name.
+  projectName: 'trainlib', // Usually your repo name.
 
   onBrokenLinks: 'throw',
 
@@ -39,7 +39,7 @@ const config: Config = {
           // Please change this to your repo.
           // Remove this to remove the "edit this page" links.
           editUrl:
-            'https://github.com/project-cybersyn/cybersyn2/tree/main/site/',
+            'https://github.com/project-cybersyn/trainlib/tree/main/site/',
           routeBasePath: '/',
         },
         theme: {
@@ -73,7 +73,7 @@ const config: Config = {
           href: 'https://discord.gg/pg6yQx8EXV',
         },
         {
-          href: 'https://github.com/project-cybersyn/cybersyn2',
+          href: 'https://github.com/project-cybersyn/trainlib',
           label: 'GitHub',
           position: 'right',
         },
