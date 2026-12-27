@@ -5,7 +5,17 @@
 -- interface point for interacting with the Trainlib API.
 --------------------------------------------------------------------------------
 
+local types = require("types")
+
 ---@class trainlib.Client
 local lib = {}
+
+---@return trainlib.Error
+function lib.Error()
+	return {
+		code = types.ErrorCode.UNKNOWN,
+		readable = { "trainlib-errors.unknown" },
+	}
+end
 
 return lib

@@ -3,6 +3,12 @@
   "version": "0.0.0",
   "private": true,
   "scripts": {
-    "docs:api": "emmylua_doc_cli .\\mods\\trainlib\\client.lua -o .\\site\\static\\api --exclude \"lib/**\""
+    "docs:api:clean": "rimraf site/static/api",
+    "docs:api:build": "emmylua_doc_cli ./mods/trainlib/scripts/client -o site/static/api",
+    "docs:api": "run-s docs:api:clean docs:api:build"
+  },
+  "dependencies": {
+    "npm-run-all2": "^9.1.0",
+    "rimraf":"^6.1.6"
   }
 }

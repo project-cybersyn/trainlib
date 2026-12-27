@@ -1,1 +1,1 @@
-window.SEARCH_INDEX = [{"href":"class/trainlib.Client.html","kind":"class","name":"class trainlib.Client"},{"href":"module/client.html","kind":"module","name":"client"}];
+window.SEARCH_INDEX = [{"href":"class/trainlib.Client.html","kind":"class","name":"class trainlib.Client"},{"href":"class/trainlib.Error.html","kind":"class","name":"class trainlib.Error"},{"href":"enum/trainlib.ErrorCode.html","kind":"enum","name":"enum trainlib.ErrorCode"},{"href":"module/client.html","kind":"module","name":"client"},{"href":"module/types.html","kind":"module","name":"types"}];
