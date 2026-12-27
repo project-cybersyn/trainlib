@@ -4,6 +4,9 @@
 
 local lib = {}
 
+---Specifies the name of a remote interface and the callback function within that interface. Trainlib uses this to call back into your mod in certain situations.
+---@alias trainlib.RemoteCallbackSpec [string, string]
+
 ---Error codes used by the Trainlib API.
 ---@enum trainlib.ErrorCode
 local ErrorCode = {
@@ -55,21 +58,17 @@ lib.TicketType = TicketType
 -- EVENT DATA TYPES
 --------------------------------------------------------------------------------
 
----@alias trainlib.EventName "on_ticket_created"|"on_ticket_completed"|"on_ticket_cancelled"
+---@alias trainlib.EventName "on_ticket_created"|"on_ticket_completed"
 
 ---Event fired when a routing ticket is created. Does not fire if the ticket fails synchronously at creation time.
 ---@class trainlib.EventData.on_ticket_created: EventData
 ---@field ticket_id trainlib.Id The ID of the ticket that was created.
 ---@field user_data Any? Arbitrary user data associated with the ticket.
 
----Event fired when a routing ticket is completed.
+---Event fired when a routing ticket is completed, whether successful or not.
 ---@class trainlib.EventData.on_ticket_completed: EventData
 ---@field ticket_id trainlib.Id The ID of the ticket that was completed.
----@field user_data Any? Arbitrary user data associated with the ticket.
-
----Event fired when a routing ticket is cancelled.
----@class trainlib.EventData.on_ticket_cancelled: EventData
----@field ticket_id trainlib.Id The ID of the ticket that was cancelled.
+---@field success boolean Indicates whether the routing ticket was successfully completed.
 ---@field user_data Any? Arbitrary user data associated with the ticket.
 
 return lib
