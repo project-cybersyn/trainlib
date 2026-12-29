@@ -12,5 +12,8 @@ Use `.agents/AGENTS.md` as the base guidance document. Put any additional agent-
 
 - `/.agents` - Directory for agent instructions and data.
 - `/mods/**` - Individual Factorio mods; each subdirectory is the root of a mod.
-- `/site` - Optional Docusaurus docsite.
+- `/site` - Docusaurus docsite.
 - `/tests` - All tests for all mods in the repo go here.
+
+## Testing
+
