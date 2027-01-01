@@ -1,0 +1,7 @@
+script.on_event(defines.events.on_tick, function()
+  assert(script.active_mods["trainlib"], "Trainlib is not enabled")
+  print("FACTR smoke stdout")
+  log("FACTR smoke logfile")
+  helpers.write_file("factr-smoke.txt", "FACTR smoke script output")
+  script.finish_test(true)
+end)
