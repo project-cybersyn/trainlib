@@ -54,15 +54,56 @@ script.on_event(defines.events.on_tick, function()
 end)
 ```
 
+## Granular Lua tests with FUnit
+Use [FUnit](https://mods.factorio.com/mod/funit) when one Factorio run should
+contain multiple named Lua tests. Install FUnit 2.1.0 (Factorio 2.1.24+) and
+the tested mod in the selected mods directory, then enable their dependencies.
+Example test.json (replace my-mod with the actual mod name):
+```json
+{"mods": {"base": true, "funit": true, "my-mod": true}, "ticks": 600}
+```
+
+Adjacent control.lua (replace the prototype with one provided by the mod):
+```lua
+local test_runner = require("__funit__.test_runner")
+test_runner.register("my-mod")
+test_runner.report("my-mod")
+test_runner.test("item exists", function()
+  test_runner.assert(prototypes.item["my-mod-item"], "Missing my-mod-item")
+end)
+test_runner.test("base item exists", function()
+  test_runner.assert(prototypes.item["iron-plate"], "Missing iron-plate")
+end)
+```
+
+FUnit runs the tests and calls script.finish_test; do not call it separately.
+Use before_each/after_each for fixtures and after_n_ticks_do for asynchronous
+actions. The optional arg in test.json selects test names separated by |.
+FACTR does not expose --instrument-mod: requiring the runner directly does not
+enable FUnit's automatic mod-event mocking. See FUnit's docs for manual mocking.
+
+Add hooks.mjs beside test.json to replace the run result with individual FUnit
+results from script-output/funit-report-my-mod.json:
+```js
+export async function after(ctx) {
+  return ctx.toFUnitTests();
+}
+```
+An absent output directory, invalid report, or zero total results fails the hook;
+do not suppress those errors. FUnit case names are
+parent-test-name/report-filename/funit-test-name. Ensure the tick limit allows
+the suite to finish and write its report.
+
 ## Modes and configuration
 - With control.lua, omit scenario and save from test.json; including either is an
   error. Only control.lua is copied into a temporary mod's scenario, not adjacent
   helpers/assets.
 - Otherwise set exactly one field: "scenario": "my-mod/test-*" matches directories
   in the installed mod's scenarios folder; "save": "saves/*.zip" matches files
-  relative to the test directory. Each match runs separately. Scenario names are
-  suite/test/mod/scenario. ZIP mods require exact scenarios, e.g. my-mod/test-basic;
-  unpack the mod for globbing. Saves must contain their own test logic.
+  relative to the test directory. Each match runs separately. Basic and single-save
+  names are suite/test; multiple saves use suite/test/filename (basenames can repeat).
+  Scenario names are suite/test/mod/scenario. ZIP mods require exact scenarios,
+  e.g. my-mod/test-basic; unpack the mod for globbing. Saves need their own test logic.
 - Each run has isolated config, mod list, settings, and writable data; user
   settings/mod selections are not inherited. Put the current checkout and
   dependencies in the selected install's mods directory; prefer folders/links
@@ -88,13 +129,17 @@ no package.json is needed. Hooks run per resolved test.
 
 - Setup: before copies fixtures from the test directory into the cleanroom data
   directory with await ctx.copyFileToDataDir(src, dest).
-- Inspection: after runs before cleanup. ctx.result.ran indicates launch;
+- Inspection: after runs before cleanup. ctx.result.name identifies the test;
+  ctx.result.ran indicates launch;
   ctx.result.passed is the initial outcome. Use await ctx.readLog() for Factorio's
   log, ctx.readStdout() for captured stdout, and await ctx.readScriptOutput(file)
   for files your Lua test writes under script-output. Files may be absent on failure.
 - Decisions: return undefined to preserve the outcome, {passed: false} to reject,
   or {passed: true} to accept a Factorio failure. Throwing/rejecting fails the test;
   overrides cannot hide preparation, hook, or cleanup errors.
+- Return {replaceWith: [{...ctx.result, name: ctx.result.name + '/part', passed: true}]}
+  to replace the original outcome with one or more complete TestResults. Lists may
+  be nested but must be nonempty and acyclic; each replacement controls its outcome.
 
 ```js
 // hooks.mjs; Lua must write script-output/result.txt.

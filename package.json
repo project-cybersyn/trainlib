@@ -10,6 +10,6 @@
   "dependencies": {
     "npm-run-all2": "^9.1.0",
     "rimraf":"^6.1.6",
-    "factorio-factr": "^0.5.0"
+    "factorio-factr": "^0.6.1"
   }
 }
