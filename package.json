@@ -3,6 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "scripts": {
+    "test": "factorio-factr --tests-path ./tests",
     "docs:api:clean": "rimraf site/static/api",
     "docs:api:build": "emmylua_doc_cli ./mods/trainlib/scripts/client -o site/static/api",
     "docs:api": "run-s docs:api:clean docs:api:build"
